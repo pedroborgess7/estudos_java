@@ -10,34 +10,39 @@ public class MainProduct {
         Locale.setDefault(Locale.US);
         Scanner sc = new Scanner(System.in);
 
-        Product p = new Product();
 
         System.out.println("Enter product data: ");
         System.out.print("Name: ");
-        p.name = sc.nextLine();
+        String name = sc.nextLine();
         System.out.print("Price: ");
-        p.price = sc.nextDouble();
-        System.out.print("Quantity: ");
-        p.quantity = sc.nextInt();
+        double price = sc.nextDouble();
+
+
+        Product product = new Product(name, price);
+
+        product.setName("Computer");
+        System.out.println("Uptade name: " + product.getName());
+        product.setPrice(1200);
+        System.out.println("Uptade price: " + product.getPrice());
 
         System.out.println();
-        System.out.println("Product Data: " + p);
+        System.out.println("Product Data: " + product);
 
         System.out.println();
 
         System.out.println("Enter the number of products to be added in stock: ");
         int quantity = sc.nextInt();
-        p.addProducts(quantity);
+        product.addProducts(quantity);
 
         System.out.println();
-        System.out.println("Uptade Data: " + p);
+        System.out.println("Uptade Data: " + product);
 
         System.out.println("Enter the number of products to be removed in stock: ");
         int quantity2 = sc.nextInt();
-        p.removeProducts(quantity2);
+        product.removeProducts(quantity2);
 
         System.out.println();
-        System.out.println("Uptade Data: " + p);
+        System.out.println("Uptade Data: " + product);
 
         sc.close();
     }
